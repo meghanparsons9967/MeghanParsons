@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 Days of Fresh Starts — Meghan Renee Parsons</title>
+  <style>
+    :root {
+      --bg: #f7f0e4;
+      --card: #ffffff;
+      --forest: #153c30;
+      --gold: #b58a43;
+      --blush: #efc9c5;
+      --muted: #4b5d56;
+      --border: #e5dac9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--forest);
+      padding: 20px 14px 44px;
+    }
+    .wrap { max-width: 460px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1.5px solid var(--blush);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(21, 60, 48, 0.06);
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.2; color: var(--forest); }
+    .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .chip-btn {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--blush);
+      border: 1px solid #dfb2ad;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+    .door {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .door.locked { opacity: 0.72; }
+    .door summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--forest);
+    }
+    .door summary::-webkit-details-marker { display: none; }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--blush);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag.locked { background: var(--bg); color: var(--gold); border: 1px solid var(--border); }
+    .door-body { padding: 0 18px 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .door-body ul { margin: 8px 0 14px; padding-left: 18px; color: var(--forest); }
+    .poll-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .poll-q { font-weight: 700; color: var(--forest); font-size: 13.5px; margin: 0 0 8px; }
+    .poll-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .vote-btn {
+      border: 1px solid var(--gold);
+      background: var(--card);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .vote-btn.active { background: var(--blush); border-color: var(--forest); }
+    .bar-wrap { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .bar { height: 7px; background: #e8dfd1; border-radius: 999px; overflow: hidden; margin: 4px 0 8px; }
+    .bar > i { display: block; height: 100%; background: var(--gold); width: 0%; transition: width 0.25s ease; }
+    .sms-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: var(--bg);
+      margin-top: 10px;
+    }
+    .footer {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow" id="q-label">Q1 Interactive Card · Zero Cost</div>
+      <h1 id="q-title">3 Days of Fresh Starts</h1>
+      <p class="sub">From <strong>Meghan Renee Parsons</strong>, Mortgage Junior Loan Officer · Banner Bank. One door unlocks each day—no gifts, no catch.</p>
+      <button class="chip-btn" type="button" id="remind-btn">Remind me at 9 AM (.ics)</button>
+    </section>
+
+    <details class="door" id="door-1" open>
+      <summary>
+        <span>Day 1 · The "Mystery Box" Audit</span>
+        <span class="tag" id="tag-1">Open</span>
+      </summary>
+      <div class="door-body">
+        <p>Start the reset with one quick home win:</p>
+        <ul>
+          <li>Rescue the lids from the Tupperware cabinet and recycle what doesn't match.</li>
+          <li>Toss expired receipts or dead pens from the junk drawer.</li>
+        </ul>
+        <div class="poll-box" data-poll="q1-d1" data-a="Junk drawer" data-b="Tupperware cabinet" data-sms="sms-1" data-prefix="Q1 Day 1: My house is currently being held hostage by ">
+          <p class="poll-q">Which drawer in your house is currently holding a hostage situation?</p>
+          <div class="poll-row">
+            <button class="vote-btn" type="button" data-choice="a">Junk drawer</button>
+            <button class="vote-btn" type="button" data-choice="b">Tupperware cabinet</button>
+          </div>
+          <div class="bar-wrap">
+            <div id="lbl-q1-d1">Tap to see how neighbors voted</div>
+            <div class="bar"><i id="bar-q1-d1"></i></div>
+          </div>
+        </div>
+        <a class="sms-btn" id="sms-1" href="sms:+13604999967?body=Q1%20Day%201%3A%20My%20house%20is%20currently%20being%20held%20hostage%20by%20...">Text Meghan your pick</a>
+      </div>
+    </details>
+
+    <details class="door locked" id="door-2">
+      <summary>
+        <span>Day 2 · PNW Prep &amp; Coffee Tax</span>
+        <span class="tag locked" id="tag-2">Unlocks Day 2</span>
+      </summary>
+      <div class="door-body">
+        <p>Before contractors book up around Pierce County &amp; Enumclaw:</p>
+        <ul>
+          <li>Check roof valleys, gutters, and exterior spigots after heavy rain.</li>
+          <li>Swap HVAC filters and note any small repairs for later.</li>
+        </ul>
+        <div class="poll-box" data-poll="q1-d2" data-a="Evicting roof moss" data-b="Pretending I didn't see the gutters" data-sms="sms-2" data-prefix="Q1 Day 2: Voting ">
+          <p class="poll-q">First spring chore after your coffee kicks in:</p>
+          <div class="poll-row">
+            <button class="vote-btn" type="button" data-choice="a">Evicting roof moss</button>
+            <button class="vote-btn" type="button" data-choice="b">Pretending I didn't see the gutters</button>
+          </div>
+          <div class="bar-wrap">
+            <div id="lbl-q1-d2">Tap to see how neighbors voted</div>
+            <div class="bar"><i id="bar-q1-d2"></i></div>
+          </div>
+        </div>
+        <a class="sms-btn" id="sms-2" href="sms:+13604999967?body=Q1%20Day%202%3A%20Voting%20on%20the%20PNW%20chore%20poll%20and%20my%20coffee%20order%20is...">Text Meghan your pick</a>
+      </div>
+    </details>
+
+    <details class="door locked" id="door-3">
+      <summary>
+        <span>Day 3 · Soft Housing Vibe Check</span>
+        <span class="tag locked" id="tag-3">Unlocks Day 3</span>
+      </summary>
+      <div class="door-body">
+        <p>No pressure, no rate pitch—just a low-key check-in on where your head is at:</p>
+        <ul>
+          <li>Keep your insurance and tax docs handy in case you ever want a sanity check.</li>
+          <li>Reach out anytime if you just want to talk through local numbers.</li>
+        </ul>
+        <div class="poll-box" data-poll="q1-d3" data-a="Keeping my current setup" data-b="Curious what a refi or equity check even looks like (no commitment)" data-sms="sms-3" data-prefix="Q1 Day 3: ">
+          <p class="poll-q">2027 housing energy:</p>
+          <div class="poll-row">
+            <button class="vote-btn" type="button" data-choice="a">Keeping my current setup</button>
+            <button class="vote-btn" type="button" data-choice="b">Curious what a refi or equity check even looks like (no commitment)</button>
+          </div>
+          <div class="bar-wrap">
+            <div id="lbl-q1-d3">Tap to see how neighbors voted</div>
+            <div class="bar"><i id="bar-q1-d3"></i></div>
+          </div>
+        </div>
+        <a class="sms-btn" id="sms-3" href="sms:+13604999967?body=Q1%20Day%203%3A%20Checking%20in%20on%20my%202027%20housing%20energy.">Text Meghan your pick</a>
+      </div>
+    </details>
+
+    <footer class="footer">
+      Meghan Renee Parsons · Mortgage Junior Loan Officer · Banner Bank<br />
+      SMS replies go to 360-499-9967. For informational purposes only; add Banner Bank's approved NMLS &amp; Equal Housing Lender footer before sending.
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const activeDay = Math.min(3, Math.max(1, Number(params.get("day")) || 1));
+
+    [1, 2, 3].forEach((d) => {
+      const door = document.getElementById(`door-${d}`);
+      const tag = document.getElementById(`tag-${d}`);
+      if (d <= activeDay) {
+        door.classList.remove("locked");
+        tag.classList.remove("locked");
+        tag.textContent = d === activeDay ? "Today" : "Open";
+        door.open = d === activeDay;
+      }
+    });
+
+    document.querySelectorAll(".poll-box").forEach((box) => {
+      const key = box.dataset.poll;
+      const labelA = box.dataset.a;
+      const labelB = box.dataset.b;
+      const smsId = box.dataset.sms;
+      const prefix = box.dataset.prefix || "";
+      const saved = JSON.parse(localStorage.getItem(key) || '{"a":0,"b":0,"mine":null}');
+
+      const render = () => {
+        const total = saved.a + saved.b;
+        const pctA = total ? Math.round((saved.a / total) * 100) : 50;
+        document.getElementById(`bar-${key}`).style.width = `${pctA}%`;
+        document.getElementById(`lbl-${key}`).textContent = total
+          ? `${labelA}: ${pctA}% · ${labelB}: ${100 - pctA}%` + (saved.mine ? ` (You picked ${saved.mine === "a" ? labelA : labelB})` : "")
+          : "Be the first to vote";
+        box.querySelectorAll(".vote-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.choice === saved.mine);
+        });
+      };
+
+      box.querySelectorAll(".vote-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const choice = btn.dataset.choice;
+          if (saved.mine && saved.mine !== choice) saved[saved.mine] = Math.max(0, saved[saved.mine] - 1);
+          if (saved.mine !== choice) {
+            saved[choice] += 1;
+            saved.mine = choice;
+          }
+          localStorage.setItem(key, JSON.stringify(saved));
+          render();
+          const sms = document.getElementById(smsId);
+          if (sms) {
+            const pickedText = choice === "a" ? labelA : labelB;
+            sms.href = `sms:+13604999967?body=${encodeURIComponent(`${prefix}${pickedText}`)}`;
+          }
+        });
+      });
+      render();
+    });
+
+    document.getElementById("remind-btn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "SUMMARY:Open Meghan's 3 Days of Fresh Starts door",
+        "DTSTART:20270115T090000",
+        "DURATION:PT15M",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "fresh-starts-reminder.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
